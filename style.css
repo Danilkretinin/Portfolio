@@ -1,0 +1,23 @@
+/* Общие стили */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    scroll-behavior: smooth;
+}
+
+.hero {
+    background: linear-gradient(to right, #0d6efd, #00c6ff);
+}
+
+.project-card img {
+    height: 200px;
+    object-fit: cover;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    transition: all 0.3s ease;
+}
+
+footer {
+    margin-top: 2rem;
+}
