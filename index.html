@@ -12,99 +12,353 @@
     <!-- Favicon -->
     <link rel="icon" href="favicon.ico" type="image/x-icon">
 
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
     <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Preloader Styles -->
     <style>
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            scroll-behavior: smooth;
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0a0a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
         }
-
-        .hero {
-            background: linear-gradient(to right, #0d6efd, #00c6ff);
+        #preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
         }
-
-        .project-card img {
-            height: 200px;
-            object-fit: cover;
+        .loader-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #ff4d00;
+            text-shadow: 0 0 30px rgba(255, 77, 0, 0.8);
+            animation: pulseGlow 1.5s ease-in-out infinite;
         }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-            transition: all 0.3s ease;
+        @keyframes pulseGlow {
+            0%, 100% { text-shadow: 0 0 30px rgba(255, 77, 0, 0.8); }
+            50% { text-shadow: 0 0 60px rgba(255, 77, 0, 1), 0 0 100px rgba(255, 77, 0, 0.5); }
         }
-
-        footer {
-            margin-top: 2rem;
+        .progress-bar-container {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #ff4d00, #ff754d);
+            width: 0%;
+            transition: width 0.3s ease;
         }
     </style>
 </head>
 <body>
 
-<!-- Навигация -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
-    <div class="container">
-        <a class="navbar-brand" href="#">Данил Александрович</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-            <ul class="navbar-nav">
-                <li class="nav-item"><a class="nav-link" href="#about">Обо мне</a></li>
-                <li class="nav-item"><a class="nav-link" href="#projects">Проекты</a></li>
-                <li class="nav-item"><a class="nav-link" href="#contact">Контакты</a></li>
-            </ul>
+<!-- Preloader -->
+<div id="preloader">
+    <div class="loader-logo">D-KONTEXT</div>
+    <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+</div>
+
+<!-- Custom Cursor -->
+<div id="cursor" class="custom-cursor"></div>
+<div id="cursor-dot" class="custom-cursor-dot"></div>
+
+<!-- Scroll Progress Bar -->
+<div id="scroll-progress"></div>
+
+<!-- Navigation -->
+<nav id="navbar" class="navbar-fixed">
+    <div class="nav-container">
+        <a href="#" class="nav-logo">D-KONTEXT</a>
+        <div class="nav-links">
+            <a href="#services" class="nav-link">Услуги</a>
+            <a href="#pricing" class="nav-link">Цены</a>
+            <a href="#portfolio" class="nav-link">Портфолио</a>
+            <a href="#reviews" class="nav-link">Отзывы</a>
+            <a href="#materials" class="nav-link">Материалы</a>
+            <a href="#contact" class="nav-link nav-cta">Контакты</a>
         </div>
+        <button class="nav-toggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
     </div>
 </nav>
 
-<!-- Герой -->
-<header class="hero text-white text-center py-5 mt-5">
-    <div class="container">
-        <h1 class="display-4">Данил Александрович</h1>
-        <p class="lead">Специалист по контекстной рекламе</p>
+<!-- Hero Section -->
+<section id="hero" class="hero-section">
+    <canvas id="particles-canvas"></canvas>
+    <div class="hero-gradient"></div>
+    <div class="hero-content">
+        <div class="hero-badge fade-in-up">
+            <span class="badge-dot"></span>
+            Доступен для новых проектов
+        </div>
+        <h1 class="hero-title">
+            <span class="title-line">Контекстная</span>
+            <span class="title-line highlight">реклама</span>
+            <span class="title-line">которая работает</span>
+        </h1>
+        <p class="hero-subtitle fade-in-up delay-1">
+            Увеличиваю продажи и ROI вашего бизнеса через профессиональную настройку 
+            <span class="highlight-text">Яндекс.Директ</span> и 
+            <span class="highlight-text">Google Ads</span>
+        </p>
+        <div class="hero-cta fade-in-up delay-2">
+            <a href="#contact" class="btn-primary glow-btn">
+                <span>Обсудить проект</span>
+                <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+            <a href="#portfolio" class="btn-secondary">
+                <span>Смотреть кейсы</span>
+            </a>
+        </div>
+        <div class="hero-stats fade-in-up delay-3">
+            <div class="stat-item">
+                <span class="stat-number" data-count="150">0</span>
+                <span class="stat-label">Проектов</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <span class="stat-number" data-count="5">0</span>
+                <span class="stat-suffix">+</span>
+                <span class="stat-label">Лет опыта</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <span class="stat-number" data-count="300">0</span>
+                <span class="stat-suffix">%</span>
+                <span class="stat-label">Средний ROI</span>
+            </div>
+        </div>
     </div>
-</header>
-
-<!-- Обо мне -->
-<section id="about" class="py-5">
-    <div class="container text-center">
-        <h2 class="mb-4">Обо мне</h2>
-        <p class="lead">Мне 29 лет. Я специалист по контекстной рекламе. Помогаю бизнесам увеличивать продажи и узнаваемость через грамотную настройку рекламных кампаний.</p>
+    <div class="scroll-indicator">
+        <div class="mouse">
+            <div class="wheel"></div>
+        </div>
+        <span class="scroll-text">Прокрутите вниз</span>
     </div>
 </section>
 
-<!-- Проекты -->
-<section id="projects" class="bg-light py-5">
+<!-- Services Section -->
+<section id="services" class="services-section">
+    <div class="section-bg-gradient"></div>
     <div class="container">
-        <h2 class="text-center mb-4">Мои проекты</h2>
-        <div class="row g-4">
-            <div class="col-md-4">
-                <div class="card h-100 project-card">
-                    <img src="images/shop.jpg" class="card-img-top" alt="Интернет-магазин стройматериалов">
-                    <div class="card-body">
-                        <h5 class="card-title">Реклама интернет-магазина строительных материалов</h5>
-                        <p class="card-text">Настройка Google Ads и Яндекс.Директ под рост конверсий в нише стройматериалов.</p>
+        <div class="section-header">
+            <span class="section-tag">Что я предлагаю</span>
+            <h2 class="section-title">Услуги</h2>
+            <p class="section-subtitle">Комплексный подход к продвижению вашего бизнеса в интернете</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card tilt-card" data-tilt>
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                    </svg>
+                </div>
+                <h3 class="service-title">Аудит рекламных кампаний</h3>
+                <p class="service-desc">Полный анализ текущих кампаний, поиск точек роста и ошибок. Рекомендации по оптимизации бюджета.</p>
+                <ul class="service-features">
+                    <li>Анализ семантики</li>
+                    <li>Проверка объявлений</li>
+                    <li>Оценка посадочных страниц</li>
+                    <li>Рекомендации по ставкам</li>
+                </ul>
+                <div class="service-price">от 5 000 ₽</div>
+            </div>
+            <div class="service-card tilt-card featured" data-tilt>
+                <div class="featured-badge">Популярное</div>
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 1v6m0 6v6m11-7h-6m-6 0H1m15.5-6.5l-4.25 4.25m-4.25 4.25L8.5 18.5m8.5-8.5l4.25 4.25m-8.5-8.5L8.5 8.5"/>
+                    </svg>
+                </div>
+                <h3 class="service-title">Настройка Яндекс.Директ</h3>
+                <p class="service-desc">Полная настройка рекламных кампаний под ключ: от сбора семантики до запуска и оптимизации.</p>
+                <ul class="service-features">
+                    <li>Сбор семантического ядра</li>
+                    <li>Написание продающих объявлений</li>
+                    <li>Настройка ретаргетинга</li>
+                    <li>Еженедельная оптимизация</li>
+                </ul>
+                <div class="service-price">от 15 000 ₽</div>
+            </div>
+            <div class="service-card tilt-card" data-tilt>
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+                    </svg>
+                </div>
+                <h3 class="service-title">Настройка Google Ads</h3>
+                <p class="service-desc">Запуск эффективных кампаний в Google: поисковая реклама, КМС, YouTube, Shopping.</p>
+                <ul class="service-features">
+                    <li>Все форматы рекламы</li>
+                    <li>Международное таргетирование</li>
+                    <li>Интеграция с аналитикой</li>
+                    <li>A/B тестирование</li>
+                </ul>
+                <div class="service-price">от 15 000 ₽</div>
+            </div>
+            <div class="service-card tilt-card" data-tilt>
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <path d="M3 9h18M9 21V9"/>
+                    </svg>
+                </div>
+                <h3 class="service-title">Веб-аналитика</h3>
+                <p class="service-desc">Настройка Яндекс.Метрики и Google Analytics. Отслеживание всех важных метрик бизнеса.</p>
+                <ul class="service-features">
+                    <li>Настройка целей</li>
+                    <li>E-commerce отслеживание</li>
+                    <li>Сквозная аналитика</li>
+                    <li>Дашборды в Data Studio</li>
+                </ul>
+                <div class="service-price">от 8 000 ₽</div>
+            </div>
+            <div class="service-card tilt-card" data-tilt>
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+                    </svg>
+                </div>
+                <h3 class="service-title">Ведение кампаний</h3>
+                <p class="service-desc">Ежемесячное сопровождение и оптимизация рекламных кампаний для максимального результата.</p>
+                <ul class="service-features">
+                    <li>Еженедельная оптимизация</li>
+                    <li>Отчётность раз в неделю</li>
+                    <li>Корректировка ставок</li>
+                    <li>Тестирование гипотез</li>
+                </ul>
+                <div class="service-price">от 10 000 ₽/мес</div>
+            </div>
+            <div class="service-card tilt-card" data-tilt>
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                </div>
+                <h3 class="service-title">Консультация</h3>
+                <p class="service-desc">Персональная консультация по вопросам контекстной рекламы. Разбор вашей ситуации.</p>
+                <ul class="service-features">
+                    <li>1-2 часа созвона</li>
+                    <li>Разбор кампаний</li>
+                    <li>Ответы на вопросы</li>
+                    <li>План действий</li>
+                </ul>
+                <div class="service-price">5 000 ₽/час</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing Section -->
+<section id="pricing" class="pricing-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Прозрачные условия</span>
+            <h2 class="section-title">Стоимость услуг</h2>
+            <p class="section-subtitle">Гибкая система ценообразования в зависимости от масштаба проекта</p>
+        </div>
+        <div class="pricing-timeline">
+            <div class="timeline-track">
+                <div class="timeline-progress" id="timelineProgress"></div>
+            </div>
+            <div class="pricing-stages">
+                <div class="stage active" data-stage="1">
+                    <div class="stage-marker"></div>
+                    <div class="stage-content pricing-card">
+                        <div class="stage-header">
+                            <span class="stage-number">01</span>
+                            <h3 class="stage-title">Старт</h3>
+                        </div>
+                        <div class="stage-price">
+                            <span class="price-value">0₽</span>
+                            <span class="price-period">Консультация</span>
+                        </div>
+                        <ul class="stage-features">
+                            <li>Первичный аудит</li>
+                            <li>Оценка потенциала</li>
+                            <li>Рекомендации</li>
+                        </ul>
+                        <a href="#contact" class="btn-stage">Начать</a>
                     </div>
                 </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card h-100 project-card">
-                    <img src="images/edtech.jpg" class="card-img-top" alt="EdTech онлайн колледжи">
-                    <div class="card-body">
-                        <h5 class="card-title">Реклама EdTech: онлайн колледжи и институты</h5>
-                        <p class="card-text">Привлечение студентов через точные таргеты и эффективные креативы.</p>
+                <div class="stage-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </div>
+                <div class="stage" data-stage="2">
+                    <div class="stage-marker"></div>
+                    <div class="stage-content pricing-card">
+                        <div class="stage-header">
+                            <span class="stage-number">02</span>
+                            <h3 class="stage-title">Настройка</h3>
+                        </div>
+                        <div class="stage-price">
+                            <span class="price-value">10%</span>
+                            <span class="price-period">от бюджета</span>
+                        </div>
+                        <ul class="stage-features">
+                            <li>Полная настройка</li>
+                            <li>Запуск кампаний</li>
+                            <li>Первый месяц ведения</li>
+                        </ul>
+                        <a href="#contact" class="btn-stage">Выбрать</a>
                     </div>
                 </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card h-100 project-card">
-                    <img src="images/ai-university.jpg" class="card-img-top" alt="Университет искусственного интеллекта">
-                    <div class="card-body">
-                        <h5 class="card-title">Реклама университета искусственного интеллекта</h5>
-                        <p class="card-text">Разработка стратегии привлечения целевой аудитории в сфере IT и AI.</p>
+                <div class="stage-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </div>
+                <div class="stage" data-stage="3">
+                    <div class="stage-marker"></div>
+                    <div class="stage-content pricing-card featured-card">
+                        <div class="featured-ribbon">Выгодно</div>
+                        <div class="stage-header">
+                            <span class="stage-number">03</span>
+                            <h3 class="stage-title">Ведение</h3>
+                        </div>
+                        <div class="stage-price">
+                            <span class="price-value">15%</span>
+                            <span class="price-period">от бюджета</span>
+                        </div>
+                        <ul class="stage-features">
+                            <li>Ежемесячное ведение</li>
+                            <li>Оптимизация 24/7</li>
+                            <li>Расширенная отчётность</li>
+                            <li>Приоритетная поддержка</li>
+                        </ul>
+                        <a href="#contact" class="btn-stage btn-glow">Выбрать</a>
                     </div>
                 </div>
             </div>
@@ -112,72 +366,461 @@
     </div>
 </section>
 
-<!-- Контакты -->
-<section id="contact" class="py-5">
-    <div class="container text-center">
-        <h2 class="mb-4">Связь со мной</h2>
-
-        <!-- Форма -->
-        <form id="contact-form" class="w-75 mx-auto">
-            <div class="mb-3">
-                <input type="text" id="name" class="form-control" placeholder="Ваше имя" required>
+<!-- Portfolio Section -->
+<section id="portfolio" class="portfolio-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Доказательства эффективности</span>
+            <h2 class="section-title">Портфолио</h2>
+            <p class="section-subtitle">Реальные кейсы с измеримыми результатами</p>
+        </div>
+        <div class="portfolio-filters">
+            <button class="filter-btn active" data-filter="all">Все</button>
+            <button class="filter-btn" data-filter="ecommerce">E-commerce</button>
+            <button class="filter-btn" data-filter="edtech">EdTech</button>
+            <button class="filter-btn" data-filter="ai">AI/Tech</button>
+        </div>
+        <div class="portfolio-grid">
+            <div class="portfolio-item" data-category="ecommerce">
+                <div class="portfolio-image">
+                    <img src="images/shop.jpg" alt="Строительный магазин">
+                    <div class="portfolio-overlay">
+                        <div class="overlay-content">
+                            <h3>СтройМаркет</h3>
+                            <p>Интернет-магазин стройматериалов</p>
+                            <div class="portfolio-metrics">
+                                <div class="metric">
+                                    <span class="metric-value" data-animate="285">0</span>
+                                    <span class="metric-suffix">%</span>
+                                    <span class="metric-label">Рост продаж</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value" data-animate="45">0</span>
+                                    <span class="metric-suffix">₽</span>
+                                    <span class="metric-label">Цена лида</span>
+                                </div>
+                            </div>
+                            <button class="btn-view-case">Смотреть кейс</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-info">
+                    <span class="portfolio-category">E-commerce</span>
+                    <h3>СтройМаркет</h3>
+                    <p>Увеличение онлайн-продаж стройматериалов</p>
+                </div>
             </div>
-            <div class="mb-3">
-                <input type="email" id="email" class="form-control" placeholder="Email" required>
+            <div class="portfolio-item" data-category="edtech">
+                <div class="portfolio-image">
+                    <img src="images/edtech.jpg" alt="Онлайн колледж">
+                    <div class="portfolio-overlay">
+                        <div class="overlay-content">
+                            <h3>OnlineCollege</h3>
+                            <p>Онлайн-колледж профессий</p>
+                            <div class="portfolio-metrics">
+                                <div class="metric">
+                                    <span class="metric-value" data-animate="420">0</span>
+                                    <span class="metric-suffix">%</span>
+                                    <span class="metric-label">ROI</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value" data-animate="1200">0</span>
+                                    <span class="metric-label">Заявок/мес</span>
+                                </div>
+                            </div>
+                            <button class="btn-view-case">Смотреть кейс</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-info">
+                    <span class="portfolio-category">EdTech</span>
+                    <h3>OnlineCollege</h3>
+                    <p>Привлечение студентов на онлайн-программы</p>
+                </div>
             </div>
-            <div class="mb-3">
-                <textarea id="message" rows="4" class="form-control" placeholder="Сообщение" required></textarea>
+            <div class="portfolio-item" data-category="ai">
+                <div class="portfolio-image">
+                    <img src="images/ai-university.jpg" alt="AI Университет">
+                    <div class="portfolio-overlay">
+                        <div class="overlay-content">
+                            <h3>AI University</h3>
+                            <p>Университет искусственного интеллекта</p>
+                            <div class="portfolio-metrics">
+                                <div class="metric">
+                                    <span class="metric-value" data-animate="380">0</span>
+                                    <span class="metric-suffix">%</span>
+                                    <span class="metric-label">Рост трафика</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value" data-animate="150">0</span>
+                                    <span class="metric-suffix">₽</span>
+                                    <span class="metric-label">CPL</span>
+                                </div>
+                            </div>
+                            <button class="btn-view-case">Смотреть кейс</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-info">
+                    <span class="portfolio-category">AI/Tech</span>
+                    <h3>AI University</h3>
+                    <p>Продвижение программ по искусственному интеллекту</p>
+                </div>
             </div>
-            <button type="submit" class="btn btn-primary">Отправить</button>
-        </form>
-
-        <hr class="my-4">
-
-        <p><strong>Телефон:</strong> <a href="tel:+79803254173">+7 (980) 325-41-73</a></p>
-        <p><strong>Telegram:</strong> <a href="https://t.me/da_nill_ka">@da_nill_ka</a></p>
+            <div class="portfolio-item" data-category="edtech">
+                <div class="portfolio-image">
+                    <img src="images/edtech.jpg" alt="Институт бизнеса">
+                    <div class="portfolio-overlay">
+                        <div class="overlay-content">
+                            <h3>Business Institute</h3>
+                            <p>Институт бизнеса и управления</p>
+                            <div class="portfolio-metrics">
+                                <div class="metric">
+                                    <span class="metric-value" data-animate="520">0</span>
+                                    <span class="metric-suffix">%</span>
+                                    <span class="metric-label">ROI</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value" data-animate="890">0</span>
+                                    <span class="metric-label">Студентов</span>
+                                </div>
+                            </div>
+                            <button class="btn-view-case">Смотреть кейс</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-info">
+                    <span class="portfolio-category">EdTech</span>
+                    <h3>Business Institute</h3>
+                    <p>Набор на программы MBA и переподготовки</p>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 
-<!-- Подвал -->
-<footer class="bg-dark text-white text-center py-3">
+<!-- Reviews Section -->
+<section id="reviews" class="reviews-section">
+    <div class="noise-overlay"></div>
     <div class="container">
-        <p class="mb-0">&copy; 2025 Данил Александрович. Все права защищены.</p>
+        <div class="section-header">
+            <span class="section-tag">Что говорят клиенты</span>
+            <h2 class="section-title">Отзывы</h2>
+            <p class="section-subtitle">Честные отзывы от реальных клиентов</p>
+        </div>
+        <div class="reviews-carousel">
+            <div class="carousel-track" id="reviewsTrack">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">
+                            <div class="avatar-placeholder">АК</div>
+                        </div>
+                        <div class="review-author">
+                            <h4>Александр Котов</h4>
+                            <p>Гендиректор "СтройМаркет"</p>
+                        </div>
+                        <div class="review-rating">
+                            ★★★★★
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        <p class="typewriter-text" data-text="«Работа с Данилом превзошла все ожидания. За 3 месяца мы увеличили онлайн-продажи в 3 раза. Цена лида снизилась с 120₽ до 45₽. Теперь работаем только с ним.»"></p>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">
+                            <div class="avatar-placeholder">ЕМ</div>
+                        </div>
+                        <div class="review-author">
+                            <h4>Елена Морозова</h4>
+                            <p>Маркетинг-директор OnlineCollege</p>
+                        </div>
+                        <div class="review-rating">
+                            ★★★★★
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        <p class="typewriter-text" data-text="«Профессиональный подход к каждому этапу. Данил не просто настроил рекламу, а глубоко погрузился в нашу специфику. Результат — 1200+ заявок ежемесячно.»"></p>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">
+                            <div class="avatar-placeholder">ДВ</div>
+                        </div>
+                        <div class="review-author">
+                            <h4>Дмитрий Волков</h4>
+                            <p>Основатель AI University</p>
+                        </div>
+                        <div class="review-rating">
+                            ★★★★★
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        <p class="typewriter-text" data-text="«Сложная ниша AI-образования требовала особого подхода. Данил справился блестяще — CPL 150₽ там, где другие обещали 500₽. Рекомендую!»"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-controls">
+                <button class="carousel-btn prev" id="reviewPrev">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 18l-6-6 6-6"/>
+                    </svg>
+                </button>
+                <button class="carousel-btn next" id="reviewNext">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 18l6-6-6-6"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="carousel-dots" id="reviewDots"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Materials Section -->
+<section id="materials" class="materials-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Бесплатно</span>
+            <h2 class="section-title">Полезные материалы</h2>
+            <p class="section-subtitle">Скачайте бесплатные руководства по контекстной рекламе</p>
+        </div>
+        <div class="materials-grid">
+            <div class="material-card">
+                <div class="material-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                        <polyline points="10 9 9 9 8 9"/>
+                    </svg>
+                </div>
+                <h3>Чек-лист по запуску Директа</h3>
+                <p>Пошаговое руководство по настройке первой кампании</p>
+                <a href="#" class="material-download" download>
+                    <span>Скачать PDF</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                    </svg>
+                </a>
+            </div>
+            <div class="material-card">
+                <div class="material-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                        <polyline points="10 9 9 9 8 9"/>
+                    </svg>
+                </div>
+                <h3>ТОП-50 ошибок в рекламе</h3>
+                <p>Сборник частых ошибок и как их избежать</p>
+                <a href="#" class="material-download" download>
+                    <span>Скачать PDF</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                    </svg>
+                </a>
+            </div>
+            <div class="material-card">
+                <div class="material-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                        <polyline points="10 9 9 9 8 9"/>
+                    </svg>
+                </div>
+                <h3>Шаблон семантического ядра</h3>
+                <p>Excel-шаблон для сбора и кластеризации ключевых слов</p>
+                <a href="#" class="material-download" download>
+                    <span>Скачать XLSX</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="contact-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Свяжитесь со мной</span>
+            <h2 class="section-title">Начнём работу?</h2>
+            <p class="section-subtitle">Оставьте заявку и я свяжусь с вами в течение 2 часов</p>
+        </div>
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <div class="info-item">
+                    <div class="info-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <span class="info-label">Телефон</span>
+                        <a href="tel:+79803254173" class="info-value">+7 (980) 325-41-73</a>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <span class="info-label">Telegram</span>
+                        <a href="https://t.me/da_nill_ka" class="info-value">@da_nill_ka</a>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <span class="info-label">Режим работы</span>
+                        <span class="info-value">Пн-Пт: 9:00 - 18:00</span>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="https://t.me/da_nill_ka" class="social-link" aria-label="Telegram">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                        </svg>
+                    </a>
+                    <a href="mailto:kretinindanil03@gmail.com" class="social-link" aria-label="Email">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <form id="contact-form" class="contact-form">
+                <div class="form-group">
+                    <input type="text" id="name" class="form-input" placeholder=" " required>
+                    <label for="name" class="form-label">Ваше имя</label>
+                    <span class="form-line"></span>
+                    <span class="form-error">Введите имя</span>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" class="form-input" placeholder=" " required>
+                    <label for="email" class="form-label">Email</label>
+                    <span class="form-line"></span>
+                    <span class="form-error">Введите корректный email</span>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="phone" class="form-input" placeholder=" ">
+                    <label for="phone" class="form-label">Телефон (необязательно)</label>
+                    <span class="form-line"></span>
+                </div>
+                <div class="form-group">
+                    <textarea id="message" class="form-input form-textarea" placeholder=" " rows="4" required></textarea>
+                    <label for="message" class="form-label">Сообщение</label>
+                    <span class="form-line"></span>
+                    <span class="form-error">Введите сообщение</span>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <span class="btn-text">Отправить заявку</span>
+                    <span class="btn-loading">
+                        <svg class="spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" stroke-opacity="0.25"/>
+                            <path d="M12 2a10 10 0 0 1 10 10" stroke-opacity="1"/>
+                        </svg>
+                    </span>
+                    <span class="btn-success">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </span>
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="footer-logo">D-KONTEXT</span>
+                <p>Профессиональная настройка контекстной рекламы</p>
+            </div>
+            <div class="footer-links">
+                <a href="#services">Услуги</a>
+                <a href="#pricing">Цены</a>
+                <a href="#portfolio">Портфолио</a>
+                <a href="#contact">Контакты</a>
+            </div>
+            <div class="footer-copy">
+                <p>&copy; 2025 Данил Александрович. Все права защищены.</p>
+            </div>
+        </div>
     </div>
 </footer>
 
-<!-- Bootstrap JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Case Modal -->
+<div id="case-modal" class="modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+        <button class="modal-close" aria-label="Close modal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+        </button>
+        <div class="modal-body" id="modalBody">
+            <!-- Dynamic content -->
+        </div>
+    </div>
+</div>
 
-<!-- EmailJS Script -->
-<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
-<script type="text/javascript">
-   (function(){
-      emailjs.init("dzdhdAaqJk6mdAdFp"); // <-- Вставь сюда свой User ID из EmailJS
-   })();
-</script>
-<script>
-document.getElementById("contact-form").addEventListener("submit", function(event) {
-    event.preventDefault();
+<!-- Exit Intent Popup -->
+<div id="exit-popup" class="exit-popup">
+    <div class="popup-backdrop"></div>
+    <div class="popup-content">
+        <button class="popup-close" aria-label="Close popup">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+        </button>
+        <div class="popup-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 8v4m0 4h.01"/>
+            </svg>
+        </div>
+        <h3>Подождите!</h3>
+        <p>Получите бесплатный чек-лист по настройке Яндекс.Директ</p>
+        <form id="popup-form" class="popup-form">
+            <input type="email" placeholder="Ваш email" required>
+            <button type="submit" class="btn-glow">Получить бесплатно</button>
+        </form>
+    </div>
+</div>
 
-    const name = document.getElementById("name").value;
-    const email = document.getElementById("email").value;
-    const message = document.getElementById("message").value;
+<!-- Scripts -->
+<!-- GSAP & Plugins -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
 
-    emailjs.send("service_fxj1lmk", "template_ebm2n3k", { // service и template ID из EmailJS
-        from_name: name,
-        from_email: email,
-        to_email: "kretinindanil03@gmail.com", // твой email
-        message: message
-    })
-    .then(function(response) {
-        alert("Сообщение успешно отправлено!");
-        document.getElementById("contact-form").reset();
-    }, function(error) {
-        alert("Ошибка при отправке сообщения.");
-        console.log("ERROR:", error);
-    });
-});
-</script>
+<!-- Main Script -->
+<script src="script.js"></script>
 
 </body>
 </html>
